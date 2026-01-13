@@ -50,50 +50,58 @@ const posts = [
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Hero / Banner Section */}
-      <section className="mb-12 relative h-64 md:h-96 rounded-xl overflow-hidden shadow-xl">
-        <div className="absolute inset-0 bg-blue-900/60 z-10 flex flex-col justify-center items-center text-white p-4 text-center">
-          <div className="relative w-32 h-32 mb-4 bg-white rounded-full p-2">
-            <Image src="/logo.png" alt="Logo IES Cura Valera" fill className="object-contain p-2" />
-          </div>
+    <div className="bg-gray-50 min-h-screen">
 
-          <h1 className="text-3xl md:text-5xl font-bold mb-2 text-shadow">IES CURA VALERA</h1>
-          <p className="text-xl md:text-2xl font-light">Enseñanza de Calidad</p>
-        </div>
-        {/* Abstract background since we don't have the real hero image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-teal-500"></div>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        {/* Main Content Area */}
-        <div className="lg:col-span-2">
-          <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-200">
-            <h2 className="text-3xl font-bold text-gray-800">Últimas Noticias</h2>
-          </div>
-
-          <div className="grid gap-4">
-            {posts.map(post => (
-              <PostCard
-                key={post.id}
-                title={post.title}
-                date={post.date}
-                category={post.category}
-                excerpt={post.excerpt}
-              />
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <button className="bg-white border border-blue-600 text-blue-600 px-6 py-3 rounded-full font-bold hover:bg-blue-600 hover:text-white transition-colors uppercase text-sm tracking-wide">
-              Ver todas las entradas
-            </button>
+      {/* Hero Visual Background - This sits behind the 'Floating' menu visually if we adjusted negative margins, using simple full width here */}
+      <div className="relative h-[400px] w-full -mt-32 mb-12">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gray-50 z-10"></div>
+        {/* Placeholder for School Image - using a gradient/colored div since we don't have the file */}
+        <div className="w-full h-full bg-slate-400 relative overflow-hidden">
+          <div className="absolute inset-0 bg-blue-900/20 mix-blend-overlay"></div>
+          {/* Simulated Building */}
+          <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-amber-100 opacity-50 transform skew-y-2"></div>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-white/50 text-4xl font-bold uppercase tracking-widest">Vista Aérea del Centro</span>
           </div>
         </div>
+      </div>
 
-        {/* Sidebar */}
-        <div className="lg:col-span-1">
-          <Sidebar />
+      <div className="container mx-auto px-4 -mt-20 relative z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Main Content Area */}
+          <div className="lg:col-span-3">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-2xl font-bold text-gray-800 uppercase border-b-2 border-red-500 pb-1">Últimas Noticias</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {posts.map(post => (
+                <div key={post.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                  {/* Card Header Color Stripe */}
+                  <div className="h-1 w-full bg-gradient-to-r from-red-500 to-red-600"></div>
+                  <div className="p-6">
+                    <PostCard
+                      title={post.title}
+                      date={post.date}
+                      category={post.category}
+                      excerpt={post.excerpt}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 text-center">
+              <button className="bg-white border-2 border-red-500 text-red-500 px-8 py-3 rounded-full font-bold hover:bg-red-500 hover:text-white transition-colors uppercase text-sm tracking-wide">
+                Ver todas las entradas
+              </button>
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="lg:col-span-1">
+            <Sidebar />
+          </div>
         </div>
       </div>
     </div>

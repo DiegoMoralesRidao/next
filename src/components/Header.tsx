@@ -3,33 +3,63 @@ import Image from 'next/image';
 
 export default function Header() {
     return (
-        <header className="bg-white shadow p-4">
-            <div className="container mx-auto flex justify-between items-center">
-                <Link href="/" className="flex items-center gap-3">
-                    <div className="relative h-10 w-10">
-                        <Image src="/logo.png" alt="Logo IES Cura Valera" fill className="object-contain" />
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-xl font-bold text-blue-800 leading-tight">IES CURA VALERA</span>
-                        <span className="text-xs text-gray-500 hidden md:block uppercase tracking-wider">Huércal-Overa</span>
-                    </div>
-                </Link>
+        <div className="flex flex-col">
+            {/* Top Header Section */}
+            <header className="bg-white/95 backdrop-blur-sm shadow-sm pt-4 pb-2 relative z-20">
+                <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                    {/* Logo and Title */}
+                    <Link href="/" className="flex items-center gap-4 group">
+                        <div className="relative h-16 w-16 md:h-20 md:w-20 transition-transform group-hover:scale-105">
+                            <Image src="/logo.png" alt="Logo IES Cura Valera" fill className="object-contain" />
+                        </div>
+                        <div className="flex flex-col">
+                            <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-800 tracking-wide uppercase">
+                                IES Cura Valera, Huércal-Overa
+                            </h1>
+                            <span className="text-blue-500 font-medium text-sm md:text-base">
+                                Junta de Andalucía
+                            </span>
+                        </div>
+                    </Link>
 
-                <nav className="hidden md:flex gap-6 text-sm font-medium text-gray-700">
-                    <Link href="#" className="hover:text-blue-600">INICIO</Link>
-                    <Link href="#" className="hover:text-blue-600">CENTRO</Link>
-                    <Link href="#" className="hover:text-blue-600">DEPARTAMENTOS</Link>
-                    <Link href="#" className="hover:text-blue-600">PLANES Y PROYECTOS</Link>
-                    <Link href="#" className="hover:text-blue-600">CONTACTO</Link>
-                </nav>
+                    {/* Search Widget */}
+                    <div className="hidden md:flex items-center text-gray-600 hover:text-blue-600 cursor-pointer">
+                        <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <span className="font-bold text-sm tracking-wider">SEARCH</span>
+                    </div>
+                </div>
+            </header>
 
-                {/* Mobile menu button placeholder */}
-                <button className="md:hidden p-2 text-gray-600">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+            {/* Navigation Bar - Floating Style */}
+            <div className="bg-transparent -mt-0 relative z-10 w-full mb-8">
+                <div className="container mx-auto px-4">
+                    <nav className="bg-white rounded-xl shadow-lg border border-gray-100 py-3 px-1 mt-4 md:mt-6 overflow-x-auto">
+                        <ul className="flex items-center justify-between min-w-max px-4 text-red-500 font-bold text-sm md:text-base">
+                            <li>
+                                <Link href="/" className="px-3 hover:text-red-700 transition-colors">Inicio</Link>
+                            </li>
+                            <li className="text-gray-300 font-light text-xl">+</li>
+                            <li>
+                                <Link href="/noticias" className="px-3 hover:text-red-700 transition-colors">Noticias</Link>
+                            </li>
+                            <li className="text-gray-300 font-light text-xl">+</li>
+                            <li>
+                                <Link href="/oferta-educativa" className="px-3 hover:text-red-700 transition-colors">Oferta Educativa</Link>
+                            </li>
+                            <li className="text-gray-300 font-light text-xl">+</li>
+                            <li>
+                                <Link href="/biblioteca-escolar" className="px-3 hover:text-red-700 transition-colors">Biblioteca Escolar</Link>
+                            </li>
+                            <li className="text-gray-300 font-light text-xl">+</li>
+                            <li>
+                                <Link href="/contacto" className="px-3 hover:text-red-700 transition-colors">Contacto</Link>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
             </div>
-        </header>
+        </div>
     );
 }
